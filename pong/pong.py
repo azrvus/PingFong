@@ -102,7 +102,7 @@ ball_speed_y = 7 * random.choice((1,-1))
 player_speed = 0
 opponent_speed = 7
 ball_moving = False
-score_time = True
+score_time = pygame.time.get_ticks()
 
 
 player_score = 0
@@ -138,7 +138,7 @@ while True:
 	pygame.draw.ellipse(screen, light_grey, ball)
 	pygame.draw.aaline(screen, light_grey, (screen_width / 2, 0),(screen_width / 2, screen_height))
 
-	if score_time:
+	if score_time is not None:
 		ball_start()
 
 	player_text = basic_font.render(f'{player_score}',False,light_grey)
