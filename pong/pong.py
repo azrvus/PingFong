@@ -94,7 +94,7 @@ bg_color = pygame.Color('grey12')
 
 
 ball = pygame.Rect(screen_width / 2 - 15, screen_height / 2 - 15, 30, 30)
-player = pygame.Rect(screen_width -10 , screen_height / 2 - 70, 10 +300,140)
+player = pygame.Rect(screen_width - 20, screen_height / 2 - 70, 10, 140)
 opponent = pygame.Rect(10, screen_height / 2 - 70, 10 ,140)
 
 ball_speed_x = 7 * random.choice((1,-1))
