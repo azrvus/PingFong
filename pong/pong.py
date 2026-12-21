@@ -115,18 +115,9 @@ while True:
 		if event.type == pygame.QUIT:
 			pygame.quit()
 			sys.exit()
-		if event.type == pygame.KEYDOWN:
-			if event.key == pygame.K_UP:
-				player_speed -= 6
-			if event.key == pygame.K_DOWN:
-				player_speed += 6
-		if event.type == pygame.KEYUP:
-			if event.key == pygame.K_UP:
-				player_speed += 6
-			if event.key == pygame.K_DOWN:
-				player_speed -= 6
-	
-	
+	keys = pygame.key.get_pressed()
+	player_speed = 6 * (keys[pygame.K_DOWN] - keys[pygame.K_UP])
+
 	ball_animation()
 	player_animation()
 	opponent_ai()
