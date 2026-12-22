@@ -6,7 +6,11 @@ def ball_animation():
 	ball.x += ball_speed_x
 	ball.y += ball_speed_y
 
-	if ball.top <= 0 or ball.bottom >= screen_height:
+	if ball.top <= 0 and ball_speed_y < 0:
+		ball.top = 0
+		ball_speed_y *= -1
+	elif ball.bottom >= screen_height and ball_speed_y > 0:
+		ball.bottom = screen_height
 		ball_speed_y *= -1
 		
 	
