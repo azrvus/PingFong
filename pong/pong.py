@@ -64,18 +64,19 @@ def ball_start():
 
 	ball.center = (screen_width/2, screen_height/2)
 	current_time = pygame.time.get_ticks()
+	elapsed = current_time - score_time
 
-	if current_time - score_time < 700:
+	if elapsed < 700:
 		number_three = basic_font.render("3",False,light_grey)
 		screen.blit(number_three,(screen_width/2 - 10, screen_height/2 + 20))
-	if 700 < current_time - score_time < 1400:
+	elif elapsed < 1400:
 		number_two = basic_font.render("2",False,light_grey)
 		screen.blit(number_two,(screen_width/2 - 10, screen_height/2 + 20))
-	if 1400 < current_time - score_time < 2100:
+	elif elapsed < 2100:
 		number_one = basic_font.render("1",False,light_grey)
 		screen.blit(number_one,(screen_width/2 - 10, screen_height/2 + 20))
 
-	if current_time - score_time < 2100:
+	if elapsed < 2100:
 		ball_speed_y, ball_speed_x = 0,0
 	else:
 		ball_speed_x = 7 * random.choice((1,-1))
